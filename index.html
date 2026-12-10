@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101114">
+  <title>Circular — A (meta)circular agent harness.</title>
+  <meta name="description" content="Connect the local CLI agent you already use to live probes, webhooks and tools on one running canvas. Filter what wakes it, and let you — or the agent itself — rewire the loop while it runs.">
+  <meta property="og:title" content="Circular — A (meta)circular agent harness.">
+  <meta property="og:description" content="An editable graph of independent async actors around your local CLI agent.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://circular.app/assets/og.png">
+  <meta property="og:url" content="https://circular.app/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="preload" href="assets/fonts/PretendardVariable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/fonts/GeistMonoVariable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/site.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <nav class="wrap mast" aria-label="Main navigation">
+    <a class="brand" href="#top" aria-label="Circular home"><img src="assets/mark-dark.svg" alt="" width="38" height="22">circular</a>
+    <div class="navlinks">
+      <a href="#why">Why</a>
+      <a href="#canvas">Canvas</a>
+      <a href="#sdk">SDK</a>
+      <a href="#templates">Templates</a>
+      <a href="https://github.com/mconcat/circular/tree/v0.1.0-alpha.2#documentation">Docs</a>
+      <a class="git" href="https://github.com/mconcat/circular">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </nav>
+</header>
+
+<main id="main" class="wrap">
+  <section class="hero" aria-labelledby="hero-title">
+    <p class="release"><span class="mark" aria-hidden="true">●○</span><a class="release-link" href="https://github.com/mconcat/circular/releases/tag/v0.1.0-alpha.2">circular <span class="ver">v0.1.0-alpha.2</span> <span aria-hidden="true">↗</span></a><span class="sep" aria-hidden="true">/</span><span>Public alpha</span><span class="sep" aria-hidden="true">/</span><span>macOS · Apple Silicon</span></p>
+    <div class="hero-intro">
+      <h1 id="hero-title">A (meta)circular<br> agent harness.</h1>
+      <div class="hero-aside">
+        <p>Connect the CLI agent you already use to live probes, webhooks and tools on one running canvas. Filter what wakes it, and let you — or the agent itself — rewire the loop while it runs.</p>
+        <div class="actions">
+          <a class="button primary" href="https://github.com/mconcat/circular/blob/v0.1.0-alpha.2/QUICKSTART.md">Quickstart</a>
+          <a class="button secondary" href="https://github.com/mconcat/circular/releases/tag/v0.1.0-alpha.2">Release notes</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="install">
+      <span class="prompt" aria-hidden="true">$</span>
+      <code id="install-command">curl -fsSL https://raw.githubusercontent.com/mconcat/circular/v0.1.0-alpha.2/scripts/install.sh | sh</code>
+      <button type="button" class="copy" id="copy" hidden><span>Copy</span></button>
+      <span id="copy-status" class="sr-only" role="status"></span>
+    </div>
+
+    <figure class="preview panel" id="preview" aria-labelledby="preview-title">
+      <figcaption class="bar preview-bar">
+        <span class="obs-plate" id="preview-title"><b>circular-shop</b><i>live loop · 2 actors</i></span>
+        <span class="preview-controls">
+          <button type="button" class="op" id="spike-btn" hidden><i class="pip block" aria-hidden="true"></i>Spike <b>842 ms</b></button>
+          <button type="button" class="op" id="filter-btn" aria-pressed="true" hidden><i class="pip" aria-hidden="true"></i><span class="op-k">filter:</span> <b id="filter-state">on</b></button>
+        </span>
+      </figcaption>
+
+      <div class="stage" id="stage">
+        <svg class="wires" id="wires" aria-hidden="true">
+          <path class="wire-path" id="w-forward"/>
+          <path class="wire-head" id="w-forward-head"/>
+          <line class="wire-wall" id="w-forward-wall"/>
+          <path class="wire-path back" id="w-back"/>
+          <path class="wire-head back" id="w-back-head"/>
+          <g id="pulses"></g>
+        </svg>
+
+        <button type="button" class="wstep" id="filter-chip" aria-pressed="true" title="Toggle wire filter">
+          <b>filter</b><span>took_ms &gt;= 300</span>
+        </button>
+        <span class="wstep back-chip" id="back-chip" aria-hidden="true"><b>result</b><span>→ probe</span></span>
+
+        <section class="win paper" id="win-probe" aria-label="probe request actor">
+          <p class="plate" id="plate-probe"><b>probe</b><i>request · 2s</i><span class="st" id="probe-st"></span></p>
+          <div class="frame">
+            <div class="window-body face-probe">
+              <p class="decl"><code>GET /api/products</code><span class="printed">Latency</span></p>
+              <div class="reading">
+                <p class="ins-hero"><b id="probe-ms">38</b><span class="unit">ms</span></p>
+                <ol class="grain" id="probe-ledger" aria-label="Recent emissions"></ol>
+              </div>
+              <p class="verdict"><span class="seal" id="probe-seal" data-k="pass">200 OK</span><span class="note"><i class="pip" aria-hidden="true"></i><span id="probe-note">under 300 ms</span></span></p>
+            </div>
+            <div class="band wb"><span class="tk" id="tk-probe"></span><span class="n" id="n-probe">#6</span></div>
+          </div>
+        </section>
+
+        <section class="win screen" id="win-coder" aria-label="coder terminal agent">
+          <p class="plate" id="plate-coder"><b>coder</b><i>agent · claude</i><span class="st" id="coder-st"></span></p>
+          <div class="frame">
+            <div class="window-body face-coder">
+              <p class="term-head"><span class="mark" aria-hidden="true">●○</span><b>claude</b><span>~/circular-shop</span><span class="pty">pty · standing</span></p>
+              <ol class="term-lines" id="term-lines">
+                <li class="you"><span class="who">&gt;</span><span>watch /api/products for regressions</span></li>
+                <li class="dim"><span>Standing by — healthy checks stop at my filter.</span></li>
+              </ol>
+              <div class="sheet hum" id="approve-bar" hidden>
+                <p class="hd"><span>FileWrite · requires approval</span><i>coder</i></p>
+                <div class="sheet-body">
+                  <dl class="sheet-kv">
+                    <dt>target</dt><dd>shop.mjs</dd>
+                    <dt>change</dt><dd>cache catalog</dd>
+                  </dl>
+                  <button type="button" class="hold hp-op" id="hold-approve" aria-label="Press and hold to approve">
+                    <span class="sw" aria-hidden="true"><span class="swi">Hold to approve</span></span>
+                    <span>Hold to approve</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="band wb"><span class="tk" id="tk-coder"></span><span class="n" id="n-coder">#6</span></div>
+          </div>
+        </section>
+      </div>
+
+      <div class="observe">
+        <p id="preview-say" role="status"><code>38 ms</code> checks stop at the wire filter, so <code>coder</code> stays quiet. Tap <b>Spike 842 ms</b> to trigger a repair.</p>
+      </div>
+    </figure>
+  </section>
+
+  <section id="why" class="section" aria-labelledby="why-title">
+    <header class="section-head">
+      <p class="idx"><span>01</span><span>Why Circular</span></p>
+      <h2 id="why-title">Outgrow the<br> terminal tab.</h2>
+      <p>Claude Code, Codex and Gemini already know how to fix code. Circular gives them live eyes on your system — and a harness both you and the agent can see and edit.</p>
+    </header>
+    <div class="pillars">
+      <article>
+        <span class="kicker">1.1</span>
+        <h3>Wake only when something breaks.</h3>
+        <p>Wire timers, HTTP probes, webhooks, OTLP receivers and <code>file</code> tails straight into your agent’s <code>turn</code> inlet. Destination-inlet <code>filter</code>, <code>map</code> and <code>parse</code> steps drop healthy checks before they ever wake the model.</p>
+      </article>
+      <article>
+        <span class="kicker">1.2</span>
+        <h3>Metacircular live self-editing.</h3>
+        <p>Draw a wire on the canvas, run <code>circular edit</code>, or grant an agent <code>capabilities.Edit</code> so it reads <code>current.ts</code> and writes <code>edit.ts</code> to rewire its own running harness while untouched actors keep their state and session.</p>
+      </article>
+      <article>
+        <span class="kicker">1.3</span>
+        <h3>Capability-gated local execution.</h3>
+        <p>Runs on your Mac using the login your CLI already has — zero cloud account or API keys to paste. When an edit widens <code>HttpFetch</code>, <code>FsRead</code>, <code>FsWrite</code>, <code>ProcessSpawn</code>, <code>UserNotify</code> or <code>NetworkListen</code> access, it pauses for <b>Hold to Approve</b>.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="canvas" class="section" aria-labelledby="canvas-title">
+    <header class="section-head">
+      <p class="idx"><span>02</span><span>Floating canvas</span></p>
+      <h2 id="canvas-title">The floating canvas.</h2>
+      <p>Talk to a standing terminal session in place, read live values and waveforms off every wire, and review proposed edits before they apply.</p>
+    </header>
+    <figure class="product panel">
+      <a class="enlarge" href="assets/floating-canvas-dark.png" aria-label="Open the full-size floating canvas screenshot">
+        <img width="2400" height="1280" src="assets/floating-canvas-dark.png" loading="lazy" decoding="async" alt="Circular floating canvas showing a standing Claude terminal agent proposing an Orders request edit, wired Poll/Products/Response time instruments and Coder.">
+      </a>
+      <figcaption class="captions">
+        <div><span class="cap-n">2.1</span><span class="cap-body"><span class="cap-head"><i class="cap-tick pass" aria-hidden="true"></i><strong>Standing PTY agent</strong></span><small>Chat in place while wired events arrive.</small></span></div>
+        <div><span class="cap-n">2.2</span><span class="cap-body"><span class="cap-head"><i class="cap-tick moved" aria-hidden="true"></i><strong>Tactile wire &amp; trend views</strong></span><small>Inspect waveforms, transcripts and step chips.</small></span></div>
+        <div><span class="cap-n">2.3</span><span class="cap-body"><span class="cap-head"><i class="cap-tick hum" aria-hidden="true"></i><strong>Metacircular edit gate</strong></span><small>Inspect proposed actors, wires and rights before applying.</small></span></div>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section id="sdk" class="section" aria-labelledby="sdk-title">
+    <header class="section-head">
+      <p class="idx"><span>03</span><span>SDK &amp; journal</span></p>
+      <h2 id="sdk-title">Same verbs,<br> two spellings.</h2>
+      <p>Canvas gestures, <code>circular edit</code> and in-graph <code>edit.ts</code> lower to the exact same declaration verbs — and every arrival is journaled before entering a mailbox.</p>
+    </header>
+
+    <div class="comparison panel">
+      <figure class="source">
+        <figcaption class="bar"><span class="lbl">TypeScript SDK</span><span class="file-label">program.ts</span></figcaption>
+        <pre><code id="sample-code"><span class="l"><span class="keyword">import</span> { agent, request, tap, timer } <span class="keyword">from</span> <span class="string">"@circular/core"</span>;</span><span class="l"><span class="keyword">export</span> <span class="keyword">const</span> poll = <span class="method">timer</span>({ every: <span class="number">60000n</span> });</span><span class="l"><span class="keyword">export</span> <span class="keyword">const</span> probe = <span class="method">request</span>({</span><span class="l">  method: <span class="string">"get"</span>, url: <span class="string">"http://127.0.0.1:18770/api/measure?call=products"</span>,</span><span class="l">  capabilities: { HttpFetch: { approval: <span class="string">"none"</span> } },</span><span class="l">});</span><span class="l"><span class="keyword">export</span> <span class="keyword">const</span> samples = <span class="method">tap</span>();</span><span class="l"><span class="keyword">export</span> <span class="keyword">const</span> coder = <span class="method">agent</span>({ harness: <span class="string">"claude"</span>, transport: <span class="string">"pty"</span>, result: <span class="string">"bytes"</span>,</span><span class="l">  working_folder: <span class="string">"/path/to/circular-shop"</span>, approval: <span class="string">"required"</span> });</span><span class="l">poll.out.tick.<span class="method">into</span>(probe);</span><span class="l">probe.out.response.<span class="method">parse</span>({ decoder: <span class="string">"json"</span>, field: <span class="string">"body"</span> }).<span class="method">into</span>(samples);</span><span class="l">samples.out.event.<span class="method">filter</span>(<span class="string">"event.took_ms &gt;= 300"</span>)</span><span class="l">  .<span class="method">map</span>(<span class="string">"'Fix the slow product list in shop.mjs.'"</span>).<span class="method">into</span>(coder.in.turn);</span><span class="l">coder.out.result.<span class="method">into</span>(probe);</span></code></pre>
+      </figure>
+      <figure class="graph">
+        <figcaption class="bar"><span class="lbl">Canvas graph</span><span class="file-label">receiving inlets</span></figcaption>
+        <svg class="graph-svg" viewBox="0 0 470 330" role="img" aria-labelledby="graph-title graph-desc">
+          <title id="graph-title">Shop measurement and repair loop</title>
+          <desc id="graph-desc">poll.tick triggers probe. probe.response passes through parse into samples. samples.event passes through filter and map into coder.turn. coder.result triggers probe again.</desc>
+
+          <g class="g-wire">
+            <path d="M145 73H297"/>
+            <path d="M404 103V211"/>
+            <path d="M299 232H147"/>
+          </g>
+          <path class="g-wire back" d="M62 264V296H448V80H423"/>
+          <g class="g-head">
+            <path d="M299 73l-8-4v8z"/>
+            <path d="M404 213l-4-8h8z"/>
+            <path d="M145 232l8-4v8z"/>
+          </g>
+          <path class="g-head-back" d="M421 80l8-4v8z"/>
+          <g class="g-wall">
+            <path d="M299.5 66v14"/>
+            <path d="M397 213.5h14"/>
+            <path d="M144.5 225v14"/>
+          </g>
+          <path class="g-wall-back" d="M420.5 73v14"/>
+          <g class="g-port">
+            <text x="152" y="66">tick</text>
+            <text x="411" y="120">response</text>
+            <text class="moved" x="70" y="286">result</text>
+            <text class="req" x="150" y="252">turn</text>
+          </g>
+
+          <g class="g-chip">
+            <rect x="379.5" y="146.5" width="49" height="19"/>
+            <rect x="223.5" y="222.5" width="55" height="19"/>
+            <rect x="160.5" y="222.5" width="37" height="19"/>
+          </g>
+          <g class="g-chip-t">
+            <text x="404" y="160">parse</text>
+            <text x="251" y="236">filter</text>
+            <text x="179" y="236">map</text>
+          </g>
+
+          <g class="g-plate">
+            <rect x="24" y="30" width="80" height="18"/>
+            <rect x="300" y="30" width="104" height="18"/>
+            <rect x="300" y="190" width="92" height="18"/>
+            <rect x="24" y="190" width="92" height="18"/>
+          </g>
+          <g class="g-tab">
+            <rect x="24" y="30" width="3" height="18"/>
+            <rect x="300" y="30" width="3" height="18"/>
+            <rect x="300" y="190" width="3" height="18"/>
+            <rect class="hum" x="24" y="190" width="3" height="18"/>
+          </g>
+          <g class="g-name">
+            <text x="33" y="43">poll</text>
+            <text x="309" y="43">probe</text>
+            <text x="309" y="203">samples</text>
+            <text x="33" y="203">coder</text>
+          </g>
+          <g class="g-kind">
+            <text x="63" y="43">timer</text>
+            <text x="350" y="43">request</text>
+            <text x="366" y="203">tap</text>
+            <text x="76" y="203">agent</text>
+          </g>
+
+          <g class="g-body">
+            <path d="M24 90V57a3 3 0 0 1 3-3h114a3 3 0 0 1 3 3v33z"/>
+            <path d="M300 90V57a3 3 0 0 1 3-3h114a3 3 0 0 1 3 3v33z"/>
+            <path d="M300 250V217a3 3 0 0 1 3-3h114a3 3 0 0 1 3 3v33z"/>
+          </g>
+          <g class="g-body-t">
+            <text x="34" y="76"><tspan class="dim">every</tspan> 60 s</text>
+            <text x="310" y="76"><tspan class="dim">GET</tspan> 38 ms</text>
+            <text x="310" y="236"><tspan class="dim">took_ms</tspan> 38</text>
+          </g>
+          <g class="g-band">
+            <rect x="24" y="90" width="120" height="12"/>
+            <rect x="300" y="90" width="120" height="12"/>
+            <rect x="300" y="250" width="120" height="12"/>
+          </g>
+          <g class="g-band-top">
+            <path d="M24 90.5h120M300 90.5h120M300 250.5h120"/>
+          </g>
+          <g class="g-tick">
+            <rect x="105" y="95.2" width="7" height="1.6"/><rect x="114.5" y="95.2" width="7" height="1.6"/>
+            <rect x="371" y="95.2" width="7" height="1.6"/><rect x="380.5" y="95.2" width="7" height="1.6"/>
+            <rect x="371" y="255.2" width="7" height="1.6"/>
+          </g>
+          <g class="g-tick pass">
+            <rect x="390" y="95.2" width="7" height="1.6"/>
+            <rect x="380.5" y="255.2" width="7" height="1.6"/><rect x="390" y="255.2" width="7" height="1.6"/>
+          </g>
+          <g class="g-seq">
+            <text x="138" y="99.5">#6</text>
+            <text x="414" y="99.5">#6</text>
+            <text x="414" y="259.5">#6</text>
+          </g>
+
+          <path class="g-screen" d="M24 250V217a3 3 0 0 1 3-3h114a3 3 0 0 1 3 3v33z"/>
+          <g class="g-term">
+            <text x="34" y="231"><tspan class="dim">●○</tspan> claude</text>
+            <text x="34" y="244" class="dim">pty · standing</text>
+          </g>
+          <rect class="g-sband" x="24.5" y="250.5" width="119" height="13"/>
+          <path class="g-sband-top" d="M24 250.5h120"/>
+          <rect class="g-tick" x="95" y="256" width="9" height="2"/>
+          <rect class="g-tick req" x="107" y="256" width="9" height="2"/>
+          <text class="g-seq" x="138" y="260.5">#8</text>
+
+          <text class="g-foot" x="235" y="318">coder.result → probe · 200 ms animated transit</text>
+        </svg>
+        <ul class="gestures"><li>Drag rim <b>→</b> wire</li><li>+ on wire <b>→</b> filter</li><li>Hold Approve <b>→</b> apply</li></ul>
+      </figure>
+    </div>
+
+    <div class="replay panel" aria-label="Journal replay preview">
+      <div class="bar">
+        <span class="bar-title"><span class="lbl">Journal &amp; Replay</span><span class="bar-note">Scrub recorded arrivals without re-calling the model</span></span>
+        <span class="file-label" id="cut-label">Cut 2 / 5</span>
+      </div>
+      <div class="cut-bar" role="tablist" aria-label="Recorded timeline cuts">
+        <button type="button" role="tab" aria-selected="false" tabindex="-1" data-cut="0" data-k="pass"><span class="row"><span class="seq">#6</span><i class="tick"></i></span><span class="v">38 ms</span></button>
+        <button type="button" role="tab" aria-selected="true" tabindex="0" data-cut="1" data-k="block"><span class="row"><span class="seq">#7</span><i class="tick"></i></span><span class="v">842 ms</span></button>
+        <button type="button" role="tab" aria-selected="false" tabindex="-1" data-cut="2" data-k="req"><span class="row"><span class="seq">#8</span><i class="tick"></i></span><span class="v"><span class="long">coder.</span>turn</span></button>
+        <button type="button" role="tab" aria-selected="false" tabindex="-1" data-cut="3" data-k="hum"><span class="row"><span class="seq">#9</span><i class="tick"></i></span><span class="v">approved</span></button>
+        <button type="button" role="tab" aria-selected="false" tabindex="-1" data-cut="4" data-k="moved"><span class="row"><span class="seq">#10</span><i class="tick"></i></span><span class="v">38 ms</span></button>
+      </div>
+      <div class="cut-record" role="tabpanel" aria-labelledby="cut-label">
+        <span class="rec-k">journal</span>
+        <code id="cut-payload">{"call":"products","code":200,"took_ms":842}  →  passed filter (842 &gt;= 300)</code>
+        <span id="cut-summary">Recorded at coder’s inlet before entering its mailbox.</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="templates" class="section" aria-labelledby="templates-title">
+    <header class="section-head">
+      <p class="idx"><span>04</span><span>Harnesses &amp; templates</span></p>
+      <h2 id="templates-title">Bring your CLI.<br> Start from a graph.</h2>
+      <p>Press <b>Start</b> and Circular binds the agent on your <code>PATH</code> — or declare any CLI in <code>harnesses/&lt;name&gt;.toml</code> without rebuilding.</p>
+    </header>
+
+    <div class="harness">
+      <p class="harness-k"><span class="lbl">Local harnesses</span><span class="file-label">bound from PATH</span></p>
+      <ul class="harness-row" aria-label="Supported local harnesses">
+        <li><code>claude</code><small>Claude Code</small></li>
+        <li><code>codex</code><small>Codex CLI</small></li>
+        <li><code>agy</code><small>Gemini CLI</small></li>
+        <li><code>opencode</code><small>OpenCode</small></li>
+        <li><code>pi</code><small>Pi Agent</small></li>
+        <li><code>custom</code><small>harnesses/*.toml</small></li>
+      </ul>
+    </div>
+
+    <p class="grid-k"><span class="lbl">Shipped templates</span><span class="file-label">6 · sdk/typescript/templates</span></p>
+    <ul class="template-grid">
+      <li><a href="https://github.com/mconcat/circular/tree/v0.1.0-alpha.2/sdk/typescript/templates/getting-started"><span class="t-top"><span>01</span><span aria-hidden="true">↗</span></span><h4>Getting Started</h4><p>Prepare a local demo shop and wire latency measurements, QA agents and Coder into a repair loop.</p><span class="flow">timer → request → filter → agent ↺</span></a></li>
+      <li><a href="https://github.com/mconcat/circular/tree/v0.1.0-alpha.2/sdk/typescript/templates/terminal-agent"><span class="t-top"><span>02</span><span aria-hidden="true">↗</span></span><h4>Terminal Agent</h4><p>Place your bound PTY agent and its live Activity transcript window on the root canvas.</p><span class="flow">agent → tap</span></a></li>
+      <li><a href="https://github.com/mconcat/circular/tree/v0.1.0-alpha.2/sdk/typescript/templates/otel-astronomy"><span class="t-top"><span>03</span><span aria-hidden="true">↗</span></span><h4>Astronomy Shop On-Call</h4><p>Watch OpenTelemetry demo metrics per service, investigate failed orders and gate rollbacks on approval.</p><span class="flow">otlp → replicator → alert → agent</span></a></li>
+      <li><a href="https://github.com/mconcat/circular/tree/v0.1.0-alpha.2/sdk/typescript/templates/incident-autopilot"><span class="t-top"><span>04</span><span aria-hidden="true">↗</span></span><h4>Incident Autopilot</h4><p>Receive a Grafana alert by webhook, run remediation and verification tools, and notify.</p><span class="flow">webhook → route → tool_executor → notify</span></a></li>
+      <li><a href="https://github.com/mconcat/circular/tree/v0.1.0-alpha.2/sdk/typescript/templates/agent-session-monitor"><span class="t-top"><span>05</span><span aria-hidden="true">↗</span></span><h4>Agent Session Monitor</h4><p>Classify scrubbed OpenTelemetry log batches from agent sessions and record incoming metrics.</p><span class="flow">otlp → match → route → tap</span></a></li>
+      <li><a href="https://github.com/mconcat/circular/tree/v0.1.0-alpha.2/sdk/typescript/templates/hermes-dashboard"><span class="t-top"><span>06</span><span aria-hidden="true">↗</span></span><h4>Hermes Dashboard</h4><p>Tail multi-agent Hermes fleet logs to track per-agent activity, quiet periods and lock contention.</p><span class="flow">file (tail) → match → route → debounce</span></a></li>
+    </ul>
+  </section>
+
+  <section class="section scope" aria-labelledby="scope-title">
+    <header class="section-head">
+      <p class="idx"><span>05</span><span>Local install</span></p>
+    </header>
+    <div class="scope-grid">
+      <div>
+        <h2 id="scope-title">Run Circular<br> locally.</h2>
+        <p class="platform">macOS · Apple Silicon · Node.js 22.12+</p>
+      </div>
+      <div>
+        <p class="scope-note">The alpha storage format can change — save your pipeline program with <code>circular edit</code> before upgrading so you can deploy it into a fresh state directory.</p>
+        <div class="install bottom-install">
+          <span class="prompt" aria-hidden="true">$</span>
+          <code id="install-command-bottom">curl -fsSL https://raw.githubusercontent.com/mconcat/circular/v0.1.0-alpha.2/scripts/install.sh | sh</code>
+          <button type="button" class="copy" id="copy-bottom" hidden><span>Copy</span></button>
+        </div>
+        <p class="scope-links">
+          <a class="text-link" href="https://github.com/mconcat/circular/releases/tag/v0.1.0-alpha.2">Release v0.1.0-alpha.2 ↗</a>
+          <a class="text-link" href="https://github.com/mconcat/circular/blob/v0.1.0-alpha.2/QUICKSTART.md">Quickstart ↗</a>
+          <a class="text-link" href="https://github.com/mconcat/circular/blob/v0.1.0-alpha.2/AGENTS.md">Agent Authoring Guide ↗</a>
+          <a class="text-link" href="https://github.com/mconcat/circular/tree/v0.1.0-alpha.2#known-issues-alpha">Known issues (alpha) ↗</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="#top" aria-label="Circular home"><img src="assets/mark-dark.svg" width="38" height="22" alt="">circular</a>
+    <p class="foot-release"><a class="release-link" href="https://github.com/mconcat/circular/releases/tag/v0.1.0-alpha.2"><span aria-hidden="true">●○</span> circular v0.1.0-alpha.2</a></p>
+    <nav aria-label="Documentation">
+      <a href="https://github.com/mconcat/circular/blob/v0.1.0-alpha.2/QUICKSTART.md">Quickstart</a>
+      <a href="https://github.com/mconcat/circular/blob/v0.1.0-alpha.2/AGENTS.md">Authoring Guide</a>
+      <a href="https://github.com/mconcat/circular/tree/v0.1.0-alpha.2/reference">Actor Reference</a>
+      <a href="https://github.com/mconcat/circular">GitHub</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
